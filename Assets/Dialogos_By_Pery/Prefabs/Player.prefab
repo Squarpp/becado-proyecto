@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6906481859180894658}
   - component: {fileID: 7280444110769358142}
   m_Layer: 2
-  m_Name: Capsule
+  m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

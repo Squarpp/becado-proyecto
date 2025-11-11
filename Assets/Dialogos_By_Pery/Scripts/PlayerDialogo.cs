@@ -1,3 +1,4 @@
+using Game.Core.Player;
 using UnityEngine;
 
 public class PlayerDialogo : MonoBehaviour

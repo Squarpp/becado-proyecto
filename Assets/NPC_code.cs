@@ -1,10 +1,11 @@
 using System.Collections;
+using Game.Core.Player;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 public class PlayerInteraction : MonoBehaviour
 {
-    [Header("Interacción")]
+    [Header("Interacciï¿½n")]
     public KeyCode interactKey = KeyCode.E;
     public float interactionDistance = 3f;
 
@@ -22,7 +23,7 @@ public class PlayerInteraction : MonoBehaviour
 
     [SerializeField] private GameObject e_para_interact;
 
-    private NPC npcTarget; // NPC más cercano
+    private NPC npcTarget; // NPC mï¿½s cercano
 
     void Start()
     {
@@ -87,12 +88,12 @@ public class PlayerInteraction : MonoBehaviour
     {
         isInCinematic = true;
 
-        // Guardamos la cámara original
+        // Guardamos la cï¿½mara original
         originalCamPos = mainCamera.transform.position;
         originalCamRot = mainCamera.transform.rotation;
         float originalFOV = mainCamera.fieldOfView;
 
-        // Configuramos primera cámara
+        // Configuramos primera cï¿½mara
         if (npc.cinematicCameraPos != null)
         {
             mainCamera.transform.position = npc.cinematicCameraPos.position;
@@ -110,18 +111,20 @@ public class PlayerInteraction : MonoBehaviour
         mainCamera.fieldOfView = 35f;
 
         if (playerMovement != null)
+        {
             playerMovement.FixBugCinematicBoludon();
             playerMovement.enabled = false;
+        }
 
         npc.talk = true;
 
-        // Reproducimos diálogo
+        // Reproducimos diï¿½logo
         if (npc.npcDialogue != null)
         {
             audioSource.clip = npc.npcDialogue;
             audioSource.Play();
 
-            // Mientras el audio está sonando controlamos los "cortes"
+            // Mientras el audio estï¿½ sonando controlamos los "cortes"
             yield return StartCoroutine(HandleCinematicCuts(npc));
 
             // Esperamos a que termine el audio
@@ -130,10 +133,10 @@ public class PlayerInteraction : MonoBehaviour
             {
                 yield return new WaitForSeconds(audioSource.clip.length - audioSource.time);
             }
-            // acá sigue el código que se ejecuta "al final"
+            // acï¿½ sigue el cï¿½digo que se ejecuta "al final"
         }
 
-        // Restauramos cámara
+        // Restauramos cï¿½mara
         mainCamera.transform.position = originalCamPos;
         mainCamera.transform.rotation = originalCamRot;
         mainCamera.fieldOfView = originalFOV;
@@ -171,7 +174,7 @@ public class PlayerInteraction : MonoBehaviour
 
                 if (rms > 0.12f && Time.time - lastCutTime >= 2f) // umbral ajustable
                 {
-                    // cambiamos de cámara
+                    // cambiamos de cï¿½mara
                     if (useAltCam && npc.cinematicCameraPos != null)
                     {
                         mainCamera.transform.position = npc.cinematicCameraPos.position;
